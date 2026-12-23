@@ -32,7 +32,7 @@ class Ship:
         self.vel = rand_vec(1).normalized() * kind.vmin
         self.acc = Vec3(0, 0, 0)
 
-    def steering(self, ships):
+    def steering(self, ships, bound):
         """Read only: must not change any ship."""
         k = self.kind
         sep, vel_sum, pos_sum, n = Vec3(0, 0, 0), Vec3(0, 0, 0), Vec3(0, 0, 0), 0
@@ -56,8 +56,8 @@ class Ship:
 
         # soft boundary: pull back toward the origin if too far out
         dist = self.pos.length()
-        if dist > BOUND:
-            acc -= self.pos / dist * (dist - BOUND)
+        if dist > bound:
+            acc -= self.pos / dist * (dist - bound)
 
         # TODO: your ship logic here (chase, evade, formation, ...)
         return acc
@@ -83,13 +83,8 @@ class Ship:
         self.pos += self.vel * dt
 
 
-BOUND = 25
-FIGHTER = ShipType(tint='azure')
-ships = [Ship(FIGHTER) for _ in range(60)]
-
-
-def step(dt):
+def step(ships, bound, dt):
     for s in ships:
-        s.acc = s.steering(ships)
+        s.acc = s.steering(ships, bound)
     for s in ships:
         s.integrate(dt)
