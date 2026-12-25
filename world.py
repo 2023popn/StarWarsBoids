@@ -1,10 +1,13 @@
-from boids import Ship, ShipType, step
+from boids import Ship, step
+from ships import *
 
 class World:
-    def __init__(self, count=60, bound=25):
+    def __init__(self, count=10, bound=25):
         self.bound = bound
-        fighter = ShipType(tint='azure')
-        self.ships = [Ship(fighter) for _ in range(count)]
+        #fighter = ShipType(tint='azure')
+        self.ships = ([Ship(tie) for _ in range(count)] +
+                      [Ship(xwing) for _ in range(count)])
+
 
     def step(self, dt):
         step(self.ships, self.bound, dt)
