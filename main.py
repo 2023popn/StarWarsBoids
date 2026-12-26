@@ -1,7 +1,7 @@
 import random
 
 from ursina import (Ursina, Entity, EditorCamera, Mesh, Vec3,
-                    camera, color, window, time)
+                    camera, color, window, time, Cone)
 
 from world import World
 
@@ -13,9 +13,17 @@ world = World()
 color_chart = {"rebel": color.azure, "empire": color.red}
 
 # ships
-models = [Entity(model='cube', scale=s.kind.size,
-                 color=color_chart[s.affiliation])
-          for s in world.ships]
+models = []
+for s in world.ships:
+    w, h, length = s.kind.size
+    ship = Entity()                      # this one gets look_at
+    Entity(parent=ship, model=Cone(resolution=8),
+           color=color_chart[s.affiliation],
+           rotation_x=90,                # tip: +y -> +z
+           scale=(w, length, h),         # y is the cone's length
+           z=-length / 2)                # center it on the ship
+    models.append(ship)
+print(len(models))
 
 # stars
 pts = [Vec3(random.gauss(0, 1), random.gauss(0, 1),
