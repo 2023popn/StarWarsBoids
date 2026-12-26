@@ -9,9 +9,12 @@ app = Ursina()
 window.color = color.black
 world = World()
 
+# ship affiliation colors
+color_chart = {"rebel": color.azure, "empire": color.red}
+
 # ships
 models = [Entity(model='cube', scale=s.kind.size,
-                 color=getattr(color, s.kind.tint))
+                 color=color_chart[s.affiliation])
           for s in world.ships]
 
 # stars

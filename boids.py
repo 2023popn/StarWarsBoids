@@ -10,11 +10,12 @@ def rand_vec(r):
 
 
 class Ship:
-    def __init__(self, kind):
+    def __init__(self, kind, affiliation):
         self.kind = kind
         self.pos = rand_vec(15)
         self.vel = rand_vec(1).normalized() * kind.vmin
         self.acc = Vec3(0, 0, 0)
+        self.affiliation = affiliation
 
     def steering(self, ships, bound):
         """Read only: must not change any ship."""
@@ -23,6 +24,10 @@ class Ship:
         for other in ships:
             if other is self:
                 continue
+
+            if other.affiliation != self.affiliation:
+                continue
+
             offset = self.pos - other.pos
             d = offset.length()
             if d > k.view:

@@ -14,15 +14,12 @@ class ShipType:
     size: tuple = (0.4, 0.2, 1.0)
     tint: str = 'white'      # ursina color name
     cost: int = 1
-    affiliation: str = ''
 
 tie = ShipType(
     vmin=2,
     vmax=15,
     amax=10,
     wmax=5,
-    tint='red',
-    affiliation='empire'
 )
 
 xwing = ShipType(
@@ -30,7 +27,5 @@ xwing = ShipType(
     vmax=10,
     amax=8,
     wmax=3,
-    tint='blue',
     cost=2,
-    affiliation='rebels'
 )
